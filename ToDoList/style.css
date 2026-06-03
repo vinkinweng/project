@@ -1,0 +1,64 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.container{
+    margin:0 auto;
+    width: 600px;
+    padding: 20px;
+}
+h1{
+    text-align: center;
+}
+.new-task{
+    display: flex;
+    align-items: center;
+
+}
+input{
+    width: 100%;
+    /*border: none;
+    outline: none;*/
+    height: 40px;
+    padding-left: 1em;
+    padding-right: 1em;
+    font-size: 16px;
+    margin-right: 10px;
+    
+}
+input[type="button"]{
+    width: 60px;
+}
+.todo-item{
+    display: flex;
+    align-items: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    
+}
+.todo-text{
+    flex: 1;   /* 核心：占满剩余空间 */
+    min-width: 0;/* 非常重要：防止内容撑开 */
+    margin-left: 10px;
+    margin-right: 10px;
+    color: #444;
+
+    /* 文本溢出省略号*/
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+  vertical-align: 1.25em;
+  fill: currentColor;
+  overflow: hidden;
+}
+
+.active{
+    color:orange;
+}

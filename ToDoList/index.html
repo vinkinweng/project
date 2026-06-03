@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TodoList</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>TodoList</h1>
+        </div>
+        <div class="new-task">
+            <input type="text" name="" id="" placeholder="添加任务">
+            <input type="button" value="添加">
+        </div>
+        <div class="todo-list">
+        </div>
+        <div class="done-list"></div>
+    </div>
+    <script src="./static/iconfont.js"></script>
+    <script>
+        const btn = document.querySelector(".new-task input[type='button']");
+        const text = document.querySelector(".new-task input[type='text']");
+        const todoItem = document.querySelector(".todo-list");
+        text.onkeydown = function (e) {
+            if (e.key === "Enter") {
+                add();
+
+            }
+        }
+        btn.addEventListener("click", add);
+        todoItem.addEventListener("click", e => {
+            // e.target 真正点击的元素
+            // closet 想父元素一直找
+            const checkIcon = e.target.closest(".check-icon");
+            if (!checkIcon) return;
+            const use = checkIcon.querySelector("use");
+
+            console.log(use.getAttribute("xlink:href"));
+            const current = use.getAttribute('xlink:href');
+            switch (current) {
+                case '#icon-todolist-choose':
+                    use.setAttribute('xlink:href', '#icon--todolist-chose');
+                    break;
+                case '#icon--todolist-chose':
+                    use.setAttribute('xlink:href', '#icon-todolist-choose');
+                    break;
+                case '#icon-Star1':
+                    use.setAttribute('xlink:href', '#icon-Star');
+                    checkIcon.classList.toggle("active");
+                    break;
+                case '#icon-Star':
+                    use.setAttribute('xlink:href', '#icon-Star1');
+                    checkIcon.classList.toggle("active");
+                    break;
+            }
+        }
+        )
+        function add() {
+            // afterbegin 插入到前面
+            // beforeend 插入到后面
+            todoItem.insertAdjacentHTML("afterbegin", `
+                    <div class="todo-item">
+                        <svg class="icon check-icon" aria-hidden="true">
+                            <use xlink:href="#icon-todolist-choose"></use>
+                        </svg>
+                        <div class="todo-text" title="${text.value}">
+                        ${text.value}</div>
+                        <svg class="icon check-icon" aria-hidden="true" >
+                            <use xlink:href="#icon-Star1"></use>
+                        </svg>
+                    </div>
+
+                    `);
+            text.value = "";
+
+        }
+    </script>
+</body>
+
+</html>
